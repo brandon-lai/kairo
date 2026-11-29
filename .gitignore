@@ -1,0 +1,13 @@
+.DS_Store
+mac/.build/
+mac/.swiftpm/
+dist/
+web/node_modules/
+web/.next/
+web/next-env.d.ts
+.vercel
+web/.vercel
+.env
+.env.*
+!.env.example
+*.log
