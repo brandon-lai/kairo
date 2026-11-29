@@ -24,21 +24,21 @@ const rows = [
     tone: hex.amber400,
     title: "Apply the users-table migration?",
     line: "Session A · Blocked on you",
-    time: "16m",
+    time: "16 min",
   },
   {
     flap: "Held",
     tone: hex.amber400,
     title: "Book the 7:30pm table at Nopa for four?",
     line: "Instinct · Blocked on you",
-    time: "5m",
+    time: "5 min",
   },
   {
     flap: "Answered",
     tone: hex.green400,
     title: "Should /invoices use the v2 auth middleware?",
     line: "Kairo answered “Yes, use v2”",
-    time: "9m",
+    time: "9 min",
   },
 ]
 

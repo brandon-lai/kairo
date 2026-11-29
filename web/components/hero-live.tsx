@@ -14,6 +14,8 @@ export function HeroStatus() {
   else if (top) text = `Up there: ${top.thread.agent} is breaking through.`
   else if (d.summary.held > 0)
     text = `Up there: Kairo is holding ${d.summary.held} for your next break.`
+  else if (d.summary.asking > 0)
+    text = `Up there: ${d.summary.asking} waiting on you now.`
   return <p className="text-[16px] text-muted-foreground">{text}</p>
 }
 

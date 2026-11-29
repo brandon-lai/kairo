@@ -32,6 +32,8 @@ export function useHeadline() {
     return `Kairo is holding 1 item for your next break.`
   if (d.summary.held > 1)
     return `Kairo is holding ${d.summary.held} for your next break. The longest has waited ${d.summary.longest} min.`
+  if (d.summary.asking > 0)
+    return `${d.summary.asking} waiting on you now, asked quietly in the notch. The longest has waited ${d.summary.longest} min.`
   return "Nothing is waiting on you."
 }
 
@@ -155,7 +157,7 @@ export function Demo() {
   )
 }
 
-const legend: [string, "held" | "dim" | "now" | "done", string][] = [
+const legend: [string, "held" | "dim" | "now" | "done" | "failed", string][] = [
   ["Held", "held", "Waits for your next break"],
   ["Asking", "held", "Shown now, quietly in the notch"],
   ["Now", "now", "Breaks through: a deadline or max hold"],
@@ -163,4 +165,5 @@ const legend: [string, "held" | "dim" | "now" | "done", string][] = [
   ["Answered", "done", "Kairo answered, with undo"],
   ["On a guess", "dim", "The agent went ahead; confirm later"],
   ["Glow", "dim", "Cheap and relevant; a soft light"],
+  ["Failed", "failed", "A test or build run broke"],
 ]

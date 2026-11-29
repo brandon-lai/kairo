@@ -232,6 +232,8 @@ What the world gives each atom:
 notch drops a board where every row carries a status flap, a reason ("why now")
 and a time on the right. Its partner is the amber held dot in the right wing of
 the collapsed notch, which warms from amber-600 to amber-400 as the wait grows.
+The left wing carries the longest wait in the short form, "17m", as the app's
+does: it has 44px. Everywhere else a wait is written "17 min".
 
 On the web, the signature is that **the page is the screen**. A notch hangs from
 the top edge of the browser, centred in a menu-bar nav, and reacts to the demo
@@ -364,8 +366,9 @@ corners, drawn the same way in Swift and in SVG.
   states, and the selected state gets a real border.
 - **Code block.** A header row (what the commands do, on the left; a ghost Copy
   button on the right that says "Copied" for 1.5s and announces it), above a
-  steel-50 panel with the ring shadow, mono 14px. Lines scroll sideways inside
-  the panel, never under the button.
+  steel-50 panel with the ring shadow, mono 14px. One command per line; a long
+  line wraps with a hanging indent under the command text, so nothing hides off
+  the edge and nothing runs under the button.
 
 ## Motion
 

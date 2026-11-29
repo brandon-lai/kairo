@@ -22,13 +22,13 @@ import { clock, defaultSettings } from "@/lib/triage"
 export function Notch() {
   const d = useDesk()
   const board = React.useRef<HTMLDivElement>(null)
-  const { held, longest } = d.summary
+  const { held, asking, longest } = d.summary
   const breakthrough = d.summary.breakthrough > 0
   // In a meeting the notch is silent, the way the app's is: no wings, no glow.
   const silent = d.stretch === "in_meeting"
   const glow =
     !silent && d.all.some((r) => r.decision.outcome === "glow" && !r.resolution)
-  const wings = !silent && (held > 0 || breakthrough)
+  const wings = !silent && (held > 0 || asking > 0 || breakthrough)
   // The held dot warms from amber-600 to amber-400 as the longest wait nears max hold.
   const warmth = breakthrough
     ? 100
@@ -40,7 +40,9 @@ export function Notch() {
       ? "Kairo: one item can't wait. Open the board"
       : held > 0
         ? `Kairo: holding ${held} for your next break, longest ${longest} min. Open the board`
-        : "Kairo: nothing is waiting on you. Open the board"
+        : asking > 0
+          ? `Kairo: ${asking} waiting on you now, longest ${longest} min. Open the board`
+          : "Kairo: nothing is waiting on you. Open the board"
 
   return (
     <Popover.Root
@@ -82,7 +84,7 @@ export function Notch() {
               }}
             />
             <span className="time text-on-notch">
-              {held + d.summary.breakthrough}
+              {held + asking + d.summary.breakthrough}
             </span>
           </span>
         </span>
@@ -134,6 +136,9 @@ function Board({ ref }: { ref: React.Ref<HTMLDivElement> }) {
       d.stretch === "in_meeting"
         ? `Contents stay hidden until your meeting ends. The longest has waited ${d.summary.longest} min.`
         : `The longest has waited ${d.summary.longest} min. They open at your next break, longest first.`
+  } else if (d.summary.asking > 0) {
+    title = `${d.summary.asking} waiting on you`
+    sub = `Asking now, quietly. The longest has waited ${d.summary.longest} min.`
   } else {
     title = "Nothing is waiting on you"
     sub = "Kairo will hold anything your agents need until your next break."
@@ -143,7 +148,7 @@ function Board({ ref }: { ref: React.Ref<HTMLDivElement> }) {
     <div
       ref={ref}
       tabIndex={-1}
-      className="max-h-[calc(100dvh-1rem)] overflow-y-auto overscroll-contain rounded-b-notch outline-none"
+      className="max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-b-notch outline-none"
     >
       <div className="flex h-11 items-center justify-between px-4">
         <span className="time text-on-notch-faint">{clock(d.minute)}</span>
@@ -168,25 +173,30 @@ function Board({ ref }: { ref: React.Ref<HTMLDivElement> }) {
           Your agents are working.
         </p>
       )}
-      {(briefing ||
-        (d.stretch !== "between_tasks" && d.summary.waiting > 0)) && (
-        // Pinned, so the way out of a long board never scrolls off.
-        <div className="sticky bottom-0 flex flex-wrap justify-end gap-2 border-t border-notch-rule bg-notch px-4 py-3">
-          {briefing ? (
-            <Button variant="notch" size="notch" onClick={d.closeBriefing}>
-              Close briefing
-            </Button>
-          ) : (
-            <Button
-              variant="notch"
-              size="notch"
-              onClick={() => d.takeBreak("You asked for it")}
-            >
-              Brief me now
-            </Button>
-          )}
-        </div>
-      )}
+      {/* Pinned and always there, so the way out never scrolls off. On a phone the board fills
+          the screen, and it can open by itself on a breakthrough. */}
+      <div className="sticky bottom-0 flex flex-wrap justify-end gap-2 border-t border-notch-rule bg-notch px-4 py-3">
+        {briefing ? (
+          <Button variant="notch" size="notch" onClick={d.closeBriefing}>
+            Close briefing
+          </Button>
+        ) : (
+          <>
+            <Popover.Close render={<Button variant="notch" size="notch" />}>
+              Close
+            </Popover.Close>
+            {d.stretch !== "between_tasks" && d.summary.waiting > 0 && (
+              <Button
+                variant="notch"
+                size="notch"
+                onClick={() => d.takeBreak("You asked for it")}
+              >
+                Brief me now
+              </Button>
+            )}
+          </>
+        )}
+      </div>
     </div>
   )
 }

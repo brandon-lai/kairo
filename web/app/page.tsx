@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react"
+import type { CSSProperties, ReactNode } from "react"
 
 import { CodeBlock } from "@/components/code-block"
 import { Demo } from "@/components/demo"
@@ -9,7 +9,7 @@ import { site } from "@/lib/design"
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties
 
-const breaks = [
+const breaks: [string, ReactNode][] = [
   ["You commit", "A shell hook tells Kairo when a commit finishes."],
   ["Your tests pass", "The same hook, after a test run."],
   [
@@ -22,7 +22,13 @@ const breaks = [
     "Kairo goes quiet for meetings and briefs you when they're over.",
   ],
   ["You come back", "After five minutes away from the Mac."],
-  ["You ask", "Brief me now, from the notch or with kairo brief."],
+  [
+    "You ask",
+    <>
+      Brief me now, from the notch or with{" "}
+      <code className="font-mono text-[0.88em]">kairo brief</code>.
+    </>,
+  ],
 ]
 
 const rungs = [
@@ -95,7 +101,7 @@ export default function Home() {
             style={i(3)}
           >
             <a href="#install" className={buttonVariants()}>
-              Install on your Mac
+              Build it on your Mac
             </a>
             <OpenNotch />
           </div>
@@ -182,7 +188,7 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <p className="mt-12 max-w-[56ch] border-l-2 border-held pl-4 text-[17px]">
+            <p className="mt-12 max-w-[56ch] border-l-2 border-steel-400 pl-4 text-[17px]">
               Deleting data, spending money and messaging real people never go
               past rung 3. Kairo drafts them; you decide.
             </p>

@@ -205,13 +205,20 @@ export function summary(all: Row[]) {
   const open = all.filter((r) => !r.resolution)
   const count = (o: Outcome) =>
     open.filter((r) => r.decision.outcome === o).length
-  const held = count("hold") + count("ask_now")
+  // Held means route hold, as in Desk.presentation; ask-now items are shown now, not held.
+  const held = count("hold")
+  const asking = count("ask_now")
   const longest = Math.max(
     0,
-    ...open.filter((r) => r.decision.outcome === "hold").map((r) => r.waited)
+    ...open
+      .filter(
+        (r) => r.decision.outcome === "hold" || r.decision.outcome === "ask_now"
+      )
+      .map((r) => r.waited)
   )
   return {
     held,
+    asking,
     breakthrough: count("breakthrough"),
     glow: count("glow") + count("briefing"),
     longest,
@@ -246,9 +253,12 @@ export function notchFlap(r: Row): { label: string; tone: Tone } {
   }
 }
 
-/** Where Kairo routed it: the page board's flap, named after the six routes. */
+/** Where Kairo routed it: the page board's flap, named after the six routes. A failed run says
+ *  so instead, as it does in the notch, unless it is breaking through. */
 export function routeFlap(r: Row): { label: string; tone: Tone } {
   if (r.resolution) return { label: r.resolution.label, tone: "faint" }
+  if (r.thread.state === "failed" && r.decision.outcome !== "breakthrough")
+    return { label: "Failed", tone: "failed" }
   const flaps: Record<Outcome, { label: string; tone: Tone }> = {
     tracked: { label: "Working", tone: "faint" },
     hold: { label: "Held", tone: "held" },
