@@ -1,0 +1,11 @@
+/.env
+/.env.*
+!/.env.example
+/web/.env
+/web/.env.*
+/mac/.build
+/mac/.swiftpm
+/build
+/web/node_modules
+/web/.next
+/web/.next-build

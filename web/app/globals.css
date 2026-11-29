@@ -1,0 +1,355 @@
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+
+/* Light only, by decision (DESIGN.md): the page is daylight steel and the only dark
+   surface is the notch. There is no dark scheme, so no dark variant either. */
+
+@theme {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, sans-serif;
+  --font-heading: var(--font-display);
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-steel-50: var(--steel-50);
+  --color-steel-100: var(--steel-100);
+  --color-steel-150: var(--steel-150);
+  --color-steel-200: var(--steel-200);
+  --color-steel-300: var(--steel-300);
+  --color-steel-400: var(--steel-400);
+  --color-steel-500: var(--steel-500);
+  --color-steel-600: var(--steel-600);
+  --color-steel-700: var(--steel-700);
+  --color-steel-800: var(--steel-800);
+  --color-steel-850: var(--steel-850);
+  --color-steel-900: var(--steel-900);
+  --color-steel-950: var(--steel-950);
+  --color-amber-200: var(--amber-200);
+  --color-amber-300: var(--amber-300);
+  --color-amber-400: var(--amber-400);
+  --color-amber-600: var(--amber-600);
+  --color-amber-700: var(--amber-700);
+  --color-red-400: var(--red-400);
+  --color-red-600: var(--red-600);
+  --color-green-400: var(--green-400);
+  --color-green-600: var(--green-600);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-held: var(--held);
+
+  --color-notch: var(--notch);
+  --color-on-notch: var(--on-notch);
+  --color-on-notch-dim: var(--on-notch-dim);
+  --color-on-notch-faint: var(--on-notch-faint);
+  --color-notch-well: var(--notch-well);
+  --color-notch-control: var(--notch-control);
+  --color-notch-control-hover: var(--notch-control-hover);
+  --color-notch-rule: var(--notch-rule);
+  --color-flap-well: var(--flap-well);
+
+  --shadow-border: var(--shadow-border);
+  --shadow-border-hover: var(--shadow-border-hover);
+  --shadow-float: var(--shadow-float);
+  --shadow-drop: var(--shadow-drop);
+
+  --radius-flap: 4px;
+  --radius-control: 8px;
+  --radius-panel: 14px;
+  --radius-notch: 20px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
+}
+
+:root {
+  /* Primitives, named by hue. Built in OKLCH; DESIGN.md lists the same steps in hex. */
+  --steel-50: oklch(98.1% 0.005 258);
+  --steel-100: oklch(96.2% 0.006 240);
+  --steel-150: oklch(93.5% 0.008 254);
+  --steel-200: oklch(90.1% 0.01 248);
+  --steel-300: oklch(82% 0.013 248);
+  --steel-400: oklch(69.9% 0.014 252);
+  --steel-500: oklch(57.9% 0.017 251);
+  --steel-600: oklch(47.9% 0.017 255);
+  --steel-700: oklch(39% 0.015 248);
+  --steel-800: oklch(29.9% 0.013 253);
+  --steel-850: oklch(25.5% 0.013 258);
+  --steel-900: oklch(21.5% 0.01 248);
+  --steel-950: oklch(16.6% 0.011 248);
+  --amber-200: oklch(92% 0.089 86);
+  --amber-300: oklch(87.1% 0.131 82);
+  --amber-400: oklch(82.1% 0.161 76);
+  --amber-600: oklch(66% 0.151 62);
+  --amber-700: oklch(54% 0.125 58);
+  --red-400: oklch(70% 0.159 28);
+  --red-600: oklch(56% 0.179 28);
+  --green-400: oklch(76.1% 0.141 150);
+  --green-600: oklch(56% 0.13 150);
+
+  /* Roles. */
+  --background: var(--steel-50);
+  --foreground: var(--steel-950);
+  --card: var(--steel-100);
+  --card-foreground: var(--steel-950);
+  --popover: var(--steel-950);
+  --popover-foreground: var(--steel-100);
+  --primary: var(--steel-950);
+  --primary-foreground: var(--steel-50);
+  --primary-hover: var(--steel-800);
+  --secondary: var(--steel-150);
+  --secondary-foreground: var(--steel-950);
+  --secondary-hover: var(--steel-200);
+  --muted: var(--steel-150);
+  --muted-foreground: var(--steel-600);
+  --accent: var(--steel-150);
+  --accent-foreground: var(--steel-950);
+  --destructive: var(--red-600);
+  --border: var(--steel-200);
+  --input: var(--steel-500);
+  --ring: var(--amber-700);
+  --link: var(--steel-950);
+  --held: var(--amber-700);
+  --radius: 8px;
+
+  --notch: var(--steel-950);
+  --on-notch: var(--steel-100);
+  /* steel-500 measures 4.4:1 on steel-950, so the web notch steps each line up one. */
+  --on-notch-dim: var(--steel-300);
+  --on-notch-faint: var(--steel-400);
+  --notch-well: var(--steel-900);
+  --notch-control: var(--steel-800);
+  --notch-control-hover: var(--steel-700);
+  --notch-rule: var(--steel-850);
+  --flap-well: var(--steel-950);
+
+  --shadow-border: 0 0 0 1px oklch(16.6% 0.011 248 / 0.08), 0 1px 2px oklch(16.6% 0.011 248 / 0.06);
+  --shadow-border-hover: 0 0 0 1px oklch(16.6% 0.011 248 / 0.14), 0 2px 4px oklch(16.6% 0.011 248 / 0.08);
+  --shadow-float: 0 0 0 1px oklch(16.6% 0.011 248 / 0.5), 0 12px 32px -8px oklch(16.6% 0.011 248 / 0.28);
+  /* The dropped notch: no ring, which would draw a grey edge the flares can't continue. */
+  --shadow-drop: 0 12px 32px -8px oklch(16.6% 0.011 248 / 0.28);
+
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 300ms;
+}
+
+/* Inside the notch the focus ring and the held mark use the bright amber step. */
+.notch-scope {
+  --ring: var(--amber-400);
+  --held: var(--amber-400);
+  --flap-well: var(--notch-well);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    overflow-x: clip;
+    color-scheme: light;
+    accent-color: var(--steel-950);
+    scrollbar-color: var(--steel-300) var(--steel-50);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 72px;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
+    caret-color: var(--steel-950);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  ::selection {
+    background: var(--steel-200);
+    color: var(--steel-950);
+  }
+  .notch-scope ::selection {
+    background: var(--steel-700);
+    color: var(--steel-50);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .text-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(52px, 3.4vw + 39px, 88px);
+    line-height: 0.94;
+    letter-spacing: -0.01em;
+  }
+  .text-headline {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(38px, 1.6vw + 32px, 52px);
+    line-height: 1;
+    letter-spacing: -0.005em;
+  }
+  .flap {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  .time {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    padding-inline: 10px;
+    border-radius: var(--radius-control);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--steel-700);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .nav-link:hover {
+      color: var(--steel-950);
+    }
+  }
+  .nav-link[aria-current="page"] {
+    color: var(--steel-950);
+    text-decoration-line: underline;
+    text-decoration-color: var(--steel-400);
+  }
+  .prose-link {
+    color: var(--link);
+    text-decoration-line: underline;
+    text-decoration-color: var(--steel-400);
+    transition: text-decoration-color var(--dur-fast) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .prose-link:hover {
+      text-decoration-color: var(--steel-950);
+    }
+  }
+
+  /* The notch and its two concave flares into the menu bar, drawn from one fill so they
+     never seam. The Swift panel draws the same 8px curves. */
+  .notch-fill {
+    --fill: var(--notch);
+    position: relative;
+    background-color: var(--fill);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .notch-fill::before,
+  .notch-fill::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 8px;
+    height: 8px;
+    pointer-events: none;
+  }
+  .notch-fill::before {
+    right: 100%;
+    background: radial-gradient(circle at 0 100%, transparent 7.5px, var(--fill) 8px);
+  }
+  .notch-fill::after {
+    left: 100%;
+    background: radial-gradient(circle at 100% 100%, transparent 7.5px, var(--fill) 8px);
+  }
+  @media (hover: hover) {
+    .group:hover > .notch-fill {
+      --fill: var(--steel-850);
+    }
+  }
+
+  /* The notch board drops from the top edge: opacity for everyone, scale and blur only
+     when motion is welcome. Base UI sets these attributes while the popup animates. */
+  .notch-drop {
+    transform-origin: top center;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      scale var(--dur-base) var(--ease-out),
+      filter var(--dur-base) var(--ease-out);
+  }
+  .notch-drop[data-starting-style],
+  .notch-drop[data-ending-style] {
+    opacity: 0;
+  }
+  .notch-drop[data-ending-style] {
+    transition-duration: var(--dur-fast);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .notch-drop[data-starting-style],
+    .notch-drop[data-ending-style] {
+      scale: 0.96 0.85;
+      filter: blur(4px);
+    }
+  }
+
+  /* The one authored entrance: the hero copy settles in under the notch. The hidden state
+     lives only in the keyframe, so the copy is visible without scripts or animation. */
+  @keyframes settle {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes settle-move {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+      filter: blur(4px);
+    }
+  }
+  .settle {
+    animation: settle var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 100ms);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .settle {
+      animation-name: settle-move;
+    }
+  }
+}
