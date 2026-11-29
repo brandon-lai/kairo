@@ -333,6 +333,8 @@ public struct KairoSettings: Codable, Hashable, Sendable {
     public var answersEnabled: Bool = false
     public var readWindowTitles: Bool = true
     public var calendarEnabled: Bool = true
+    /// Opt-in: an on-device read of the front window, reduced to one line ("current task") and discarded.
+    public var screenRead: Bool = false
     public var excludedBundleIds: [String] = KairoSettings.defaultExclusions
     public var pausedUntil: Date?
     /// Agents (kind like `messaging`, or a name) that may never interrupt deep focus or a meeting,
@@ -370,6 +372,7 @@ public struct KairoSettings: Codable, Hashable, Sendable {
         answersEnabled = try c.decodeIfPresent(Bool.self, forKey: .answersEnabled) ?? d.answersEnabled
         readWindowTitles = try c.decodeIfPresent(Bool.self, forKey: .readWindowTitles) ?? d.readWindowTitles
         calendarEnabled = try c.decodeIfPresent(Bool.self, forKey: .calendarEnabled) ?? d.calendarEnabled
+        screenRead = try c.decodeIfPresent(Bool.self, forKey: .screenRead) ?? d.screenRead
         excludedBundleIds = try c.decodeIfPresent([String].self, forKey: .excludedBundleIds) ?? d.excludedBundleIds
         pausedUntil = try c.decodeIfPresent(Date.self, forKey: .pausedUntil)
         quietAgents = try c.decodeIfPresent([String].self, forKey: .quietAgents) ?? []
