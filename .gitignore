@@ -11,3 +11,4 @@ web/.vercel
 .env.*
 !.env.example
 *.log
+/build/

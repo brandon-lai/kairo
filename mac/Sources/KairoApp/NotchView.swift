@@ -392,7 +392,7 @@ struct CardView: View {
                 }
             }
             if t.ask?.destructive == true {
-                Text("It deletes, spends or messages someone, so Kairo always leaves it to you.").font(K.small).foregroundStyle(K.dim)
+                Text("Kairo never answers this kind for you.").font(K.small).foregroundStyle(K.dim)
             }
             if let g = t.ask?.bestGuess, t.awaitingYou {
                 Text("Its guess: \(g)").font(K.small).foregroundStyle(K.dim).fixedSize(horizontal: false, vertical: true)
