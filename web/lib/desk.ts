@@ -247,6 +247,9 @@ export function notchFlap(r: Row): { label: string; tone: Tone } {
   if (o === "on_a_guess") return { label: "On a guess", tone: "dim" }
   if (r.thread.state === "done") return { label: "Done", tone: "done" }
   if (r.thread.state === "failed") return { label: "Failed", tone: "failed" }
+  // Low stakes keep their route's name, as in the legend, so "Asking" always means amber.
+  if (o === "glow") return { label: "Glow", tone: "dim" }
+  if (o === "briefing") return { label: "Briefing", tone: "dim" }
   return {
     label: o === "hold" ? "Held" : "Asking",
     tone: r.decision.cost === "high" ? "held" : "dim",
