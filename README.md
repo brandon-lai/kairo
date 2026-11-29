@@ -5,6 +5,8 @@ Kairo holds what can wait, and at your next natural break it gives you one short
 how long each agent has been blocked. It answers the routine questions for you once it has earned
 the right to.
 
+Site and docs: **https://kairo-puce-tau.vercel.app**
+
 - `mac/`: the product. A native Swift 6 / SwiftUI app for macOS 14+, the `kairo` CLI and MCP
   server, and `KairoCore`, the attention engine they share.
 - `web/`: the landing page and docs (Next.js, shadcn/ui on Base UI), with a working replica of the
