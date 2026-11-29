@@ -47,6 +47,7 @@ function Flare({ side }: { side: "left" | "right" }) {
   const d = side === "left" ? "M0 0H16V16Q16 0 0 0Z" : "M16 0H0V16Q0 0 16 0Z"
   return (
     <svg
+      aria-hidden
       width="16"
       height="16"
       viewBox="0 0 16 16"
@@ -203,8 +204,6 @@ export default async function OpenGraphImage() {
                 color: r.tone,
                 fontSize: 18,
                 fontWeight: 600,
-                letterSpacing: "0.04em",
-                textTransform: "uppercase",
               }}
             >
               {r.flap}

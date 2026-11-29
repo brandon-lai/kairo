@@ -130,7 +130,10 @@ function Board({ ref }: { ref: React.Ref<HTMLDivElement> }) {
     sub = top.decision.why
   } else if (d.summary.held > 0) {
     title = `Holding ${d.summary.held} for your next break`
-    sub = `The longest has waited ${d.summary.longest} min. They open at your next break, longest first.`
+    sub =
+      d.stretch === "in_meeting"
+        ? `Contents stay hidden until your meeting ends. The longest has waited ${d.summary.longest} min.`
+        : `The longest has waited ${d.summary.longest} min. They open at your next break, longest first.`
   } else {
     title = "Nothing is waiting on you"
     sub = "Kairo will hold anything your agents need until your next break."
@@ -165,14 +168,15 @@ function Board({ ref }: { ref: React.Ref<HTMLDivElement> }) {
           Your agents are working.
         </p>
       )}
-      <div className="flex flex-wrap justify-end gap-2 border-t border-notch-rule px-4 py-3">
-        {briefing ? (
-          <Button variant="notch" size="notch" onClick={d.closeBriefing}>
-            Close briefing
-          </Button>
-        ) : (
-          d.stretch !== "between_tasks" &&
-          d.summary.waiting > 0 && (
+      {(briefing ||
+        (d.stretch !== "between_tasks" && d.summary.waiting > 0)) && (
+        // Pinned, so the way out of a long board never scrolls off.
+        <div className="sticky bottom-0 flex flex-wrap justify-end gap-2 border-t border-notch-rule bg-notch px-4 py-3">
+          {briefing ? (
+            <Button variant="notch" size="notch" onClick={d.closeBriefing}>
+              Close briefing
+            </Button>
+          ) : (
             <Button
               variant="notch"
               size="notch"
@@ -180,9 +184,9 @@ function Board({ ref }: { ref: React.Ref<HTMLDivElement> }) {
             >
               Brief me now
             </Button>
-          )
-        )}
-      </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }
@@ -200,11 +204,14 @@ function NotchRow({ row: r, briefing }: { row: Row; briefing: boolean }) {
       <Flap tone={flap.tone}>{flap.label}</Flap>
       <div>
         <p className="text-[15px] leading-snug font-medium text-on-notch">
-          {hidden ? "Contents hidden during your meeting" : r.thread.title}
+          {hidden ? r.thread.agent : r.thread.title}
         </p>
-        <p className="mt-0.5 text-[14px] leading-snug text-on-notch-dim">
-          {r.thread.agent} · {why(r, d.stretch, briefing)}
-        </p>
+        {/* A reason can name a file or a guess, so in a meeting the row shows only who is waiting. */}
+        {!hidden && (
+          <p className="mt-0.5 text-[14px] leading-snug text-on-notch-dim">
+            {r.thread.agent} · {why(r, d.stretch, briefing)}
+          </p>
+        )}
         {!hidden &&
           open &&
           r.decision.outcome === "answered" &&

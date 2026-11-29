@@ -50,7 +50,7 @@ enum K {
     static let mono = Font.system(size: 12, design: .monospaced)
     static let digits = Font.system(size: 12, weight: .semibold).width(.condensed).monospacedDigit()
     /// The departures-board status column.
-    static let flap = Font.system(size: 11, weight: .bold).width(.condensed)
+    static let flap = Font.system(size: 12, weight: .semibold).width(.condensed)
 
     static var reduceMotion: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
     /// Opening: a critically damped spring, no overshoot. Closing is quicker than opening.
@@ -114,9 +114,8 @@ struct Flap: View {
     let text: String
     var color: Color = K.dim
     var body: some View {
-        Text(text.uppercased())
+        Text(text)
             .font(K.flap)
-            .tracking(0.5)
             .foregroundStyle(color)
             .frame(width: 64, alignment: .leading)
             .lineLimit(1)

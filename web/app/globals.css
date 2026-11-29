@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "shadcn/tailwind.css";
 
+/* Hallmark · waive 47b · one frame, the notch, holding the live demo desk the same triage rules route · Kairo lives in the Mac's notch, so the notch is the product being shown */
+/* Hallmark · dismissed 58 · the hero paragraph names a new category, so it states the mechanism twice over: where Kairo lives and what it holds */
+
 /* Light only, by decision (DESIGN.md): the page is daylight steel and the only dark
    surface is the notch. There is no dark scheme, so no dark variant either. */
 
@@ -10,7 +13,8 @@
 
 @theme inline {
   --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, sans-serif;
+  --font-display:
+    var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, sans-serif;
   --font-heading: var(--font-display);
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
@@ -147,9 +151,15 @@
   --notch-rule: var(--steel-850);
   --flap-well: var(--steel-950);
 
-  --shadow-border: 0 0 0 1px oklch(16.6% 0.011 248 / 0.08), 0 1px 2px oklch(16.6% 0.011 248 / 0.06);
-  --shadow-border-hover: 0 0 0 1px oklch(16.6% 0.011 248 / 0.14), 0 2px 4px oklch(16.6% 0.011 248 / 0.08);
-  --shadow-float: 0 0 0 1px oklch(16.6% 0.011 248 / 0.5), 0 12px 32px -8px oklch(16.6% 0.011 248 / 0.28);
+  --shadow-border:
+    0 0 0 1px oklch(16.6% 0.011 248 / 0.08),
+    0 1px 2px oklch(16.6% 0.011 248 / 0.06);
+  --shadow-border-hover:
+    0 0 0 1px oklch(16.6% 0.011 248 / 0.14),
+    0 2px 4px oklch(16.6% 0.011 248 / 0.08);
+  --shadow-float:
+    0 0 0 1px oklch(16.6% 0.011 248 / 0.5),
+    0 12px 32px -8px oklch(16.6% 0.011 248 / 0.28);
   /* The dropped notch: no ring, which would draw a grey edge the flares can't continue. */
   --shadow-drop: 0 12px 32px -8px oklch(16.6% 0.011 248 / 0.28);
 
@@ -229,10 +239,8 @@
   .flap {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     font-variant-numeric: tabular-nums;
   }
   .time {
@@ -245,7 +253,7 @@
   .nav-link {
     display: flex;
     align-items: center;
-    padding-inline: 10px;
+    padding-inline: 12px;
     border-radius: var(--radius-control);
     font-size: 16px;
     font-weight: 500;
@@ -293,11 +301,19 @@
   }
   .notch-fill::before {
     right: 100%;
-    background: radial-gradient(circle at 0 100%, transparent 7.5px, var(--fill) 8px);
+    background: radial-gradient(
+      circle at 0 100%,
+      transparent 7.5px,
+      var(--fill) 8px
+    );
   }
   .notch-fill::after {
     left: 100%;
-    background: radial-gradient(circle at 100% 100%, transparent 7.5px, var(--fill) 8px);
+    background: radial-gradient(
+      circle at 100% 100%,
+      transparent 7.5px,
+      var(--fill) 8px
+    );
   }
   @media (hover: hover) {
     .group:hover > .notch-fill {

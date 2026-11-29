@@ -92,10 +92,9 @@ typography:
     lineHeight: 1.45
   flap:
     fontFamily: Barlow Condensed
-    fontSize: 14px
+    fontSize: 15px
     fontWeight: 600
     lineHeight: 1
-    letterSpacing: 0.04em
     fontFeature: "'tnum' 1"
   time:
     fontFamily: Barlow Condensed
@@ -217,9 +216,10 @@ exactly the briefing.
 
 What the world gives each atom:
 
-- **Type.** Condensed caps on the status flaps (BOARDING becomes HELD, ASKING,
-  DONE, FAILED, ANSWERED), tabular figures in the time column, and plain
-  sentence-case body type for everything a person reads.
+- **Type.** A condensed semibold face on the status flaps (Boarding becomes Held,
+  Asking, Done, Failed, Answered), tabular figures in the time column, and plain
+  body type for everything a person reads. The flaps stay in sentence case: the
+  board's rhythm comes from the dark tile and the fixed column, not from capitals.
 - **Colour.** The board is near-black with pale steel text. The one warm light is
   amber, the colour a board uses for "go to gate". Amber means "something is
   waiting on you" and nothing else, so it is never a button fill on the web
@@ -309,8 +309,8 @@ Kairo" instead of "this is waiting on you".
 - **SF Pro** in the app, with `.width(.condensed)` for the flaps and
   `.monospacedDigit()` for every time. SF can't ship on the web, which is why
   the web uses Barlow.
-- Flaps are the only caps in the system. They label a row's state inside a board
-  and never sit above a heading as an eyebrow.
+- Nothing is set in capitals or letter-spaced, flaps included. Flaps label a
+  row's state inside a board and never sit above a heading as an eyebrow.
 
 ## Layout
 
@@ -353,9 +353,9 @@ corners, drawn the same way in Swift and in SVG.
   ease-out curve, only under `motion-safe`, and never when disabled.
 - **Notch buttons (Mac).** 28pt tall. steel-800 goes to steel-700 on hover. The
   one primary answer per card is amber-400 with ink text.
-- **Flap.** Condensed caps 14px (11pt in the app) on a dark tile, steel-950 on
-  the page and steel-900 in the notch. HELD and
-  ASKING are amber, DONE green-400, FAILED red-400, the rest steel-400.
+- **Flap.** Condensed semibold 15px (12pt in the app), sentence case and
+  untracked, on a dark tile: steel-950 on the page and steel-900 in the notch.
+  Held and Asking are amber, Done green-400, Failed red-400, the rest steel-400.
 - **Board row.** Flap, title (steel-100), reason (steel-400 in the app,
   steel-300 on the web), time (tabular, right). A 1px steel-850 rule between
   rows. On the page the same row sits on steel-50 with ink and steel-600 text and
@@ -389,17 +389,36 @@ corners, drawn the same way in Swift and in SVG.
   colour or a decoration on the web. The one exception is the notch replica,
   which shows the app's amber primary answer as the app draws it.
 - Don't use cards as layout. The board is rows, and the page is bands.
-- Don't use tracked-caps eyebrows above headings. Caps live only on flaps inside
-  a board.
+- Don't use eyebrows above headings, or tracked capitals on any label.
 - Don't show a seconds counter anywhere near the notch.
 - Don't invent numbers. The PRD sets no targets yet, so the page shows none.
 
 ## Verification notes
 
-- Lowest measured text pair on the web: recorded after the contrast run, see
-  below.
+- Lowest measured pairs on the web (`contrast.mjs` at 1440 and 390, on `/`,
+  `/docs` and `/nope`, and with the notch board open in the held, brief and
+  meeting states): body text 5.42:1, steel-600 on the steel-150 segmented-control
+  well; large text 4.06:1, the 56px steel-500 rung numerals on steel-50 (they
+  were steel-300 at 1.65:1 until this check). Inside the notch the lowest is
+  7.19:1, a steel-400 flap on steel-950. The open board scrolls, so its scan runs
+  with the height cap lifted; otherwise rows below the fold are measured against
+  the page behind the clip.
 - sloplint gate 20 ("no Hallmark stamp") is hallmark's own bookkeeping, and gate
   62 on `[data-starting-style]` and `[data-ending-style]` is a false positive.
   Base UI only adds those attributes while animating, so with scripts off the
   popover content is simply not mounted rather than hidden. Both are known false
   positives outside hallmark's flow.
+- sloplint waives 47b for the notch (one frame, the product's own surface,
+  holding the live demo desk) and dismisses 58 on the hero paragraph (a new
+  category, so it says where Kairo lives and what it holds). Gate 67 caught the
+  original uppercase flaps; they're now sentence case on the web, in the OG
+  image and in the app.
+- transitions-agent (92/100) reports the notch popover as untransitioned. It
+  isn't: `.notch-drop` in `globals.css` fades, scales from the top and unblurs
+  over 220ms on enter and 150ms on exit, on Base UI's starting and ending style
+  attributes, with only the fade under reduced motion. The scanner only reads
+  utility classes on the component.
+- The Tab probe reports `ring:false` on the notch trigger because the ring is
+  drawn on its inner fill (`group-focus-visible`), and an empty name on the
+  clock slider because the name comes from `aria-labelledby` ("Clock"). Both
+  were confirmed in a capture.

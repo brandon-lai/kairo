@@ -44,10 +44,14 @@ export function CodeBlock({
           <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         </Button>
       </div>
-      <pre className="overflow-x-auto p-4 font-mono text-[14px] leading-relaxed">
+      <pre className="p-4 font-mono text-[14px] leading-relaxed">
         <code>
           {lines.map((l) => (
-            <span key={l} className="block whitespace-pre">
+            // Long commands wrap with a hanging indent instead of hiding behind a sideways scroll.
+            <span
+              key={l}
+              className="block pl-[2ch] -indent-[2ch] [overflow-wrap:anywhere] whitespace-pre-wrap"
+            >
               <span aria-hidden className="text-muted-foreground select-none">
                 ${" "}
               </span>

@@ -193,8 +193,11 @@ const stretchWords: Record<Attention, string> = {
 export function why(r: Row, stretch: Attention, briefingOpen: boolean) {
   const released =
     r.decision.outcome === "ask_now" || r.decision.outcome === "glow"
-  if (briefingOpen && released && stretch !== "between_tasks")
-    return `Held because ${stretchWords[stretch]}`
+  if (briefingOpen && stretch !== "between_tasks") {
+    if (released) return `Held because ${stretchWords[stretch]}`
+    if (r.decision.outcome === "on_a_guess")
+      return `Went ahead on its guess because ${stretchWords[stretch]}`
+  }
   return r.decision.why
 }
 

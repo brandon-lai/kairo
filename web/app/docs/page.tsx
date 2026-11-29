@@ -144,7 +144,7 @@ function P({ children }: { children: React.ReactNode }) {
 
 function C({ children }: { children: React.ReactNode }) {
   return (
-    <code className="rounded-flap bg-steel-150 px-1 py-0.5 font-mono text-[0.88em]">
+    <code className="rounded-flap bg-steel-150 px-1 py-0.5 font-mono text-[0.88em] whitespace-nowrap">
       {children}
     </code>
   )
@@ -197,9 +197,11 @@ export default function Docs() {
                   title="Build and open"
                   label="the build commands"
                   lines={[
-                    `git clone ${site.repo} && cd kairo`,
+                    `git clone ${site.repo}`,
+                    "cd kairo",
                     "scripts/bundle.sh",
-                    "cp -R build/Kairo.app /Applications/ && open /Applications/Kairo.app",
+                    "cp -R build/Kairo.app /Applications/",
+                    "open /Applications/Kairo.app",
                   ]}
                 />
               </div>
@@ -214,7 +216,8 @@ export default function Docs() {
                   title="Put kairo on your path"
                   label="the link command"
                   lines={[
-                    "sudo mkdir -p /usr/local/bin && sudo ln -sf /Applications/Kairo.app/Contents/Resources/bin/kairo /usr/local/bin/kairo",
+                    "sudo mkdir -p /usr/local/bin",
+                    "sudo ln -sf /Applications/Kairo.app/Contents/Resources/bin/kairo /usr/local/bin/kairo",
                   ]}
                 />
               </div>

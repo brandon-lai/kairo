@@ -87,8 +87,8 @@ export default function Home() {
             style={i(2)}
           >
             The chief of staff for every agent you run, in your Mac&apos;s
-            notch. It holds what they need until your next natural break, and
-            answers the routine questions for you.
+            notch. It holds their questions until your next break and answers
+            the routine ones.
           </p>
           <div
             className="settle mt-9 flex flex-wrap justify-center gap-3"
@@ -171,7 +171,7 @@ export default function Home() {
                 >
                   <span
                     aria-hidden
-                    className="font-display text-[56px] leading-none font-semibold text-steel-300"
+                    className="font-display text-[56px] leading-none font-semibold text-steel-500"
                   >
                     {n + 1}
                   </span>
@@ -193,7 +193,7 @@ export default function Home() {
           aria-labelledby="privacy-title"
           className="border-t border-steel-200"
         >
-          <div className="mx-auto grid max-w-[1180px] gap-x-16 gap-y-10 px-5 py-20 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-32">
+          <div className="mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-10 px-5 py-20 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-32">
             <div>
               <h2 id="privacy-title" className="text-headline">
                 It keeps little and shows its work.
@@ -222,7 +222,7 @@ export default function Home() {
           aria-labelledby="install-title"
           className="border-t border-steel-200 bg-steel-100"
         >
-          <div className="mx-auto grid max-w-[1180px] gap-x-16 gap-y-10 px-5 py-20 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-32">
+          <div className="mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-10 px-5 py-20 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-32">
             <div>
               <h2 id="install-title" className="text-headline">
                 Build it on your Mac.
@@ -246,16 +246,19 @@ export default function Home() {
                 title="Build and open"
                 label="the build commands"
                 lines={[
-                  `git clone ${site.repo} && cd kairo`,
+                  `git clone ${site.repo}`,
+                  "cd kairo",
                   "scripts/bundle.sh",
-                  "cp -R build/Kairo.app /Applications/ && open /Applications/Kairo.app",
+                  "cp -R build/Kairo.app /Applications/",
+                  "open /Applications/Kairo.app",
                 ]}
               />
               <CodeBlock
                 title="Brief me after commits and test runs"
                 label="the shell hook commands"
                 lines={[
-                  "sudo mkdir -p /usr/local/bin && sudo ln -sf /Applications/Kairo.app/Contents/Resources/bin/kairo /usr/local/bin/kairo",
+                  "sudo mkdir -p /usr/local/bin",
+                  "sudo ln -sf /Applications/Kairo.app/Contents/Resources/bin/kairo /usr/local/bin/kairo",
                   `echo 'eval "$(kairo shell-init zsh)"' >> ~/.zshrc`,
                 ]}
               />

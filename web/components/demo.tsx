@@ -10,6 +10,14 @@ import { type Attention, clock } from "@/lib/triage"
 
 const states = Object.keys(stateLabels) as Attention[]
 
+// On a phone the title takes the full width under its flap and wait; from sm the
+// three sit in one departures-board line.
+const rowClass =
+  "grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-1.5 border-b border-steel-200 px-4 py-3.5 last:border-b-0 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-y-0"
+const rowText = "col-span-2 sm:col-span-1 sm:col-start-2 sm:row-start-1"
+const rowTime =
+  "time col-start-2 row-start-1 justify-self-end pt-0.5 text-muted-foreground sm:col-start-3"
+
 /** One sentence for what the notch is doing right now. Shared by the hero and the demo. */
 export function useHeadline() {
   const d = useDesk()
@@ -107,38 +115,28 @@ export function Demo() {
           {d.all.map((r) => {
             const flap = routeFlap(r)
             return (
-              <li
-                key={r.thread.id}
-                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-4 border-b border-steel-200 px-4 py-3.5 last:border-b-0"
-              >
+              <li key={r.thread.id} className={rowClass}>
                 <Flap tone={flap.tone}>{flap.label}</Flap>
-                <div>
+                <div className={rowText}>
                   <p className="leading-snug font-medium">{r.thread.title}</p>
                   <p className="mt-0.5 text-[15px] leading-snug text-muted-foreground">
                     {r.thread.agent} · {why(r, d.stretch, !!d.brief)}
                   </p>
                 </div>
-                <span className="time pt-0.5 text-muted-foreground">
-                  {timeLabel(r)}
-                </span>
+                <span className={rowTime}>{timeLabel(r)}</span>
               </li>
             )
           })}
           {due.map((t) => (
-            <li
-              key={t.id}
-              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-4 border-b border-steel-200 px-4 py-3.5 last:border-b-0"
-            >
+            <li key={t.id} className={rowClass}>
               <Flap tone="faint">Due</Flap>
-              <div>
+              <div className={rowText}>
                 <p className="leading-snug text-muted-foreground">{t.title}</p>
                 <p className="mt-0.5 text-[15px] leading-snug text-muted-foreground">
                   {t.agent} · Not yet
                 </p>
               </div>
-              <span className="time pt-0.5 text-muted-foreground">
-                {clock(t.arrivedAt)}
-              </span>
+              <span className={rowTime}>{clock(t.arrivedAt)}</span>
             </li>
           ))}
         </ol>

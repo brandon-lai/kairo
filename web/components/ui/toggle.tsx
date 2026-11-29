@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const toggleVariants = cva(
-  "group/toggle inline-flex items-center justify-center gap-1.5 rounded-control border border-transparent font-medium whitespace-nowrap transition-[background-color,color,border-color,scale] duration-150 ease-out outline-none select-none disabled:pointer-events-none disabled:opacity-50 motion-safe:not-disabled:not-data-disabled:active:scale-[0.96] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/toggle inline-flex items-center justify-center gap-1.5 rounded-control border border-transparent font-medium whitespace-nowrap transition-[background-color,color,border-color,scale] duration-150 ease-out select-none disabled:pointer-events-none disabled:opacity-50 motion-safe:not-disabled:not-data-disabled:active:scale-[0.96] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
